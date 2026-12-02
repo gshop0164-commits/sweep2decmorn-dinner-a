@@ -9,6 +9,12 @@ const opinion: string =
 const outDir = "/output";
 const outFile = `${outDir}/entry.txt`;
 
+// Bounty gates: one line, 1-180 characters, at most 25 words.
+const words = opinion.split(/\s+/).filter(Boolean).length;
+if (opinion.length > 180 || words > 25 || opinion.includes("\n")) {
+  throw new Error(`opinion fails gates: ${opinion.length} chars, ${words} words`);
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outFile, opinion, "utf8");
 
